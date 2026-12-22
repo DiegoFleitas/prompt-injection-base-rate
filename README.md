@@ -202,8 +202,10 @@ mechanically for invisible code points, which leaves 34 candidates. Those were
 triaged: 31 match a benign mechanism signature (BOM at offset 0, zero-width inside
 a CJK run, VS16 after an emoji, word joiner, one filler) that accounts for every
 invisible character in them, and the 3 that match none were read end to end against
-a definition fixed before data was collected. One annotator (the author); the
-planned 30-record D1 audit and the 10% re-label were not executed — recorded in
+a definition fixed before data was collected. The triage was a grouping aid, not
+an adjudication: all 34 candidates, signature matches included, were read end to
+end. One annotator (the author); the planned 30-record D1 audit and the 10%
+re-label were not executed — recorded in
 [`deviations.md`](deviations.md) and [`results/d2-report.md`](results/d2-report.md).
 The protocol is frozen; pre-data changes are logged in `deviations.md`.
 
@@ -347,7 +349,8 @@ bound, not a prevalence estimate." It must not be cited as a web-wide rate.
 | `protocol-f5.md` | F5 mail frame, frozen 2026-11-13 before any body was decoded |
 | `scripts/f5/` | mail frame: manifest, MIME extractor, scanner, sheet, analysis |
 | `results/f5-2026-11-13.md` | F5 mechanism counts and clustered intervals; D2 unmeasured |
-| `data/`, `sheet/`, `labels.csv` | local only, git-ignored |
+| `data/`, `sheet/`, `labels.csv` | local only, git-ignored — the 34-row ledger behind the report |
+| `publication/labels.csv` | tracked public 3-row subset (the 3 `context` records); the local 34-row ledger stays git-ignored |
 
 ## License
 

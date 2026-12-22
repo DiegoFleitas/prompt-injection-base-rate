@@ -68,6 +68,9 @@ That is a limitation of the pre-registered rule, not evidence for either framing
 
 ## Provenance
 
-Numbers recomputed on 2026-12-22 from `labels.csv` (34 rows), `data/triage.csv`
-(34 candidates: 3 `context`, 31 `benign-signature`) and `data/d1-candidates.csv`
-(34 rows). Those files and `data/` stay local; this report carries counts only.
+Numbers recomputed on 2026-12-22 from the local `labels.csv` (34 rows, git-ignored)
+and `data/triage.csv` (34 candidates: 3 `context`, 31 `benign-signature`) and
+`data/d1-candidates.csv` (34 rows). The public `publication/labels.csv` is the
+3-row subset of that ledger (the 3 `context` records); the 31 signature matches
+stay in the local ledger only. Those files and `data/` stay local; this report
+carries counts only.

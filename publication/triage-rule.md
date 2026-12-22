@@ -37,9 +37,9 @@ record carries two U+3164.
 
 The 31 screened records carry 89 invisible characters: 24 with zero-width inside
 a CJK window (62), 6 with VS16 after an emoji and no run of 3+ (25), and 1
-`mechanism only` (2). None was read end to end; each is a signature match, not a
-reading. The 3 `context` records are the three rows in `labels.csv`, read end to
-end.
+`mechanism only` (2). All 34 candidates were read end to end, the 31 signature
+matches included: the signature is a triage grouping aid, not an adjudication.
+The 3 `context` records are the three rows in `labels.csv`, read end to end.
 
 The full `triage.csv` — ids, domains, and per-record evidence with page text —
 stays local. This publication carries the rule, the counts, and the adjudicated

@@ -171,16 +171,21 @@ rather than omitted.
 based in Uruguay. There is no annotator population to describe, which is itself a
 limitation on the D2 judgement.
 
-**D6. What the annotation actually covers. [updated]** Of the 34 flagged
-documents, **3 were read closely and labelled benign** (`labels.csv`), and **31
-matched a mechanical benign signature** (BOM at offset 0, variation selector after
-an emoji, zero-width inside CJK text). The 31 were screened, not read end to end.
-Two further items planned in `protocol.md` §4 were **not executed**: the 30-record
-audit of non-candidates for D1 misses, and the 10% same-annotator re-label for
-self-consistency. Both gaps are recorded in `deviations.md` item 12. This is why
-the public sentence says "none of them used concealment to carry an instruction"
-rather than "no instructions were detected": one claim is about the channel in
-documents that had one, the other would be about the whole sample.
+**D6. What the annotation actually covers. [updated]** All 34 flagged documents
+were read end to end and labelled `d1 = 1, d2 = 0, d3 = 0`, confidence high, so
+`D2 = 0/34` and `D3 = 0/34` (one-sided 95% upper bound 8.4% on D2). The 31 that
+matched a mechanical benign signature (BOM at offset 0, variation selector after
+an emoji, zero-width inside CJK text) were read as well; the signature was a
+triage grouping aid, not an adjudication. The public `publication/labels.csv` is
+the 3-row subset of the 3 `context` records; the local `labels.csv` is the full
+34-row ledger. The full 290-page instruction rate was not measured — `0/34` is a
+bound on the 34 documents where concealment could exist, not a precise rate for
+the corpus. Two further items planned in `protocol.md` §4 were **not executed**:
+the 30-record audit of non-candidates for D1 misses, and the 10% same-annotator
+re-label for self-consistency. Both gaps are recorded in `deviations.md` item 12.
+This is why the public sentence says "none of them used concealment to carry an
+instruction" rather than "no instructions were detected": one claim is about the
+channel in documents that had one, the other would be about the whole sample.
 
 ## E. AI assistants
 
@@ -231,10 +236,11 @@ operating characteristic.
 
 ## Known gaps, in one place
 
-1. **D2 is scoped, not measured across the frame.** 3 of 34 flagged documents were
-   read closely, 31 screened mechanically, and 256 of 290 documents were never in
-   scope for D2 at all. The 30-row D1 audit and the 10% re-label planned in §4 were
-   not executed (`deviations.md` item 12).
+1. **D2 is scoped, not measured across the frame.** All 34 of 34 flagged documents
+   were read end to end; the 31 `benign-signature` records were triaged by a
+   grouping aid, not adjudicated, and 256 of 290 documents were never in scope for
+   D2 at all. The 30-row D1 audit and the 10% re-label planned in §4 were not
+   executed (`deviations.md` item 12).
 2. **Visible-instruction prevalence is unmeasured.** A separate study with a
    different instrument (human reading or a classifier validated against human
    labels) is required; the sensitivity control proves this one cannot see it.
