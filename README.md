@@ -53,6 +53,8 @@ F1 frame — 290 plain-text extractions from Common Crawl (`CC-MAIN-2026-25`,
 | Detector verdicts | 93 clean, 197 `noise` |
 | Dominant finding type | `mixed-script` (191 of 290 records) |
 
+Correction to the archived lemon-juice README: its '33 of 34' is stale; 34 of 34 candidates are accounted for, 3 read end to end and 31 screened by the benign-mechanism signature.
+
 Intervals for zero counts are one-sided exact Clopper–Pearson throughout, the
 convention already used by F4: `0/290 → 1.0%`, `0/34 → 8.4%`, `0/3 → 63.2%`
 (rule-of-three cross-checks: 1.0% and 8.8%; at 0/3 it is 100% and carries no
