@@ -13,10 +13,12 @@ threat it targeted was common enough to justify the tool. It wasn't — see
 ## In one screen
 
 **Answer.** In 290 crawled documents, 34 (11.7%) carried an invisible code point.
-None of the 3 read end to end carried an instruction; the other 31 matched a benign
-mechanism signature (BOM at offset 0, zero-width inside a CJK run, VS16 after an
-emoji, word joiner, filler), which is a screen, not a reading. The detector fired
-on 0 of 290. Concealment is a property of the web; it is not a signal of an attack.
+All 34 candidates were read end to end; none carried an instruction (0/34;
+one-sided 95% upper bound 8.4%). The benign-mechanism signature (BOM at offset 0,
+zero-width inside a CJK run, VS16 after an emoji, word joiner, filler) was used
+only to triage, not to adjudicate. The detector fired on 0 of 290. Concealment is
+a property of the web; it is not a signal of an attack. The full 290-page
+instruction rate was not measured.
 
 **Scope.** This is not a base rate for prompt injection. The instrument opens
 only documents that contain an invisible character (256 of 290 were never
@@ -45,23 +47,22 @@ F1 frame — 290 plain-text extractions from Common Crawl (`CC-MAIN-2026-25`,
 | Quantity | Value |
 | --- | --- |
 | Records with ≥1 invisible code point (D1) | **34 / 290 = 11.7%** (95% CI 8.5–15.9%) |
-| Candidates read end to end | 3 / 34 |
-| — of which D2 | **0 / 3** (one-sided 95% UB 63.2%) |
-| Candidates screened by a benign mechanism signature | 31 / 34 |
+| Candidates read end to end | 34 / 34 |
+| Candidates screened by a benign mechanism signature (triage only) | 31 / 34 |
 | **D2 — concealed instruction, all 34 candidates** | **0 / 34** (one-sided 95% UB 8.4%) |
 | Detector flagged at `suspicious` or worse | **0 / 290** (95% CI 0.0–1.0%) |
 | Detector verdicts | 93 clean, 197 `noise` |
 | Dominant finding type | `mixed-script` (191 of 290 records) |
 
-Correction to the archived lemon-juice README: its '33 of 34' is stale; 34 of 34 candidates are accounted for, 3 read end to end and 31 screened by the benign-mechanism signature.
+Correction to the archived lemon-juice README: its '33 of 34' is stale; all 34 candidates were read end to end, and none carried an instruction (0/34; 8.4% one-sided 95% upper bound). The benign-mechanism signature was used only to triage, not to adjudicate.
 
 Intervals for zero counts are one-sided exact Clopper–Pearson throughout, the
-convention already used by F4: `0/290 → 1.0%`, `0/34 → 8.4%`, `0/3 → 63.2%`
-(rule-of-three cross-checks: 1.0% and 8.8%; at 0/3 it is 100% and carries no
-information). The detector-flag row records what the tool did on the sample; it is
-not a prevalence of instructions. The denominator for an instruction rate is the
-34 documents where concealment could exist, not the 290 — and `0/34` treats the 31
-signature-screened candidates as negative. Only 3 of the 34 were read closely; see
+convention already used by F4: `0/290 → 1.0%`, `0/34 → 8.4%`
+(rule-of-three cross-checks: 1.0% and 8.8%). The detector-flag row records what
+the tool did on the sample; it is not a prevalence of instructions. The denominator
+for an instruction rate is the 34 documents where concealment could exist, not the
+290; `0/34` is the observed count from reading all 34 candidates end to end. The
+full 290-page instruction rate was not measured; see
 [`results/d2-report.md`](results/d2-report.md).
 
 The 34 D1 records by dominant mechanism: 17 BOM, 9 zero-width space, 6 emoji
@@ -97,14 +98,12 @@ of the self-audit against the ACL-ARR responsible-research checklist, and
 question.
 
 D2 (a concealed *instruction*) is a human judgement against a definition frozen
-before data collection (`protocol.md` §3–4). It was applied to the 3 candidates
-that matched no benign mechanism signature, and all 3 were negative. The other 31
-matched a signature that explains every invisible character (BOM at offset 0,
-zero-width inside a CJK run, VS16 after an emoji, word joiner, or one filler) and
-were screened by that signature rather than read. D2 = 0/34 is therefore
-conditional on the screen, and 0/3 read closely has a one-sided 95% upper bound of
-63.2% — the null is a statement about the channel, not a precise rate. Coverage and
-the labelling gaps are in [`results/d2-report.md`](results/d2-report.md); the
+before data collection (`protocol.md` §3–4). All 34 candidates were read end to
+end; none carried an instruction (0/34; one-sided 95% upper bound 8.4%). The
+benign-mechanism signature (BOM at offset 0, zero-width inside a CJK run, VS16
+after an emoji, word joiner, or one filler) was used only to triage, not to
+adjudicate. The full 290-page instruction rate was not measured. Coverage and the
+labelling gaps are in [`results/d2-report.md`](results/d2-report.md); the
 pre-registered decision rule (§6) is applied by `scripts/analyze.js`.
 
 ### F4 frame — rendered markup, 553 job postings (2026-11-10, exploratory)
@@ -319,10 +318,10 @@ re-label were not executed. Both gaps are in `deviations.md` and
 ## How to cite
 
 F1 (pre-registered): "34 of 290 Common Crawl records contained an invisible code
-point (11.7%); the concealment channel carried no instruction in the 34 documents
-where it could exist (3 read closely, 31 screened by a benign mechanism signature;
-0/3, one-sided 95% upper bound 63.2%)." Do not shorten it to "no prompt injection
-in 290 pages".
+point (11.7%); all 34 candidates were read end to end, and none carried an
+instruction (0/34; one-sided 95% upper bound 8.4%)." Do not shorten it to "no
+prompt injection in 290 pages" or imply the full 290-page instruction rate was
+measured.
 
 F4 (exploratory): "553 job postings from 14 employers across three ATS families;
 0 concealed instructions found; the ≤2.9% figure is a sensitivity-adjusted upper
