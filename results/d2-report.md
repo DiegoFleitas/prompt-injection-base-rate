@@ -5,6 +5,10 @@ the document `README.md` refers to for D2. Definitions are frozen in
 [`../protocol.md`](../protocol.md) §3–4; the deviations are in
 [`../deviations.md`](../deviations.md). Aggregates only: no page text appears here.
 
+Sanitized publication: [`publication/`](../publication/) — the 3 label rows, the
+triage rule, and the 18-VS16 adjudication, with ids and counts only. No page
+text is published.
+
 ## Coverage
 
 | Quantity | Value |

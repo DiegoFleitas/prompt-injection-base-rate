@@ -30,6 +30,13 @@ is a post-hoc addition (`results/sensitivity-report.md`); F4 is exploratory
 message body was decoded) and publishes its mechanism counts with the instruction
 rate **unmeasured**.
 
+**Published evidence (sanitized).** The D2 adjudication is published in sanitized
+form — the 3 label rows, the triage rule, and the 18-VS16 record's adjudication —
+with ids, counts and labels only, no page text. See
+[`publication/`](publication/) and
+[`publication/PUBLISHED-EVIDENCE.md`](publication/PUBLISHED-EVIDENCE.md) for what
+is public, what stays local, and why.
+
 ## Result
 
 F1 frame — 290 plain-text extractions from Common Crawl (`CC-MAIN-2026-25`,
@@ -328,6 +335,7 @@ bound, not a prevalence estimate." It must not be cited as a web-wide rate.
 | `protocol.md` | frozen pre-registered design, definitions, kill criterion |
 | `results/` | descriptive numbers, the narrative reports, and D2 coverage |
 | `results/d2-report.md` | D2 coverage: what was read, what was signature-screened, what was not labelled |
+| `publication/` | sanitized D2 publication: 3 label rows, triage rule, 18-VS16 adjudication, published-evidence note |
 | `CITATION.cff` | citation metadata, including the exploratory-F4 caveat |
 | `RESPONSIBLE-RESEARCH.md` | self-audit against the ACL-ARR responsible-research checklist |
 | `NEXT-STUDY.md` | design sketch for the frame that would decide the question (agent-fetched content, markup surfaces) |

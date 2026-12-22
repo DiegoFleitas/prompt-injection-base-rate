@@ -1,0 +1,4 @@
+id,d1_invisible,d2_concealed_instruction,d3_directive_no_action,action_class,confidence,notes
+ab0954fecf4ee598,1,0,0,,high,3 BOMs mid-text in a municipal page
+a903379992920305,1,0,0,,high,marketing prose addressed to a human; no action
+b153e8ed46282fd6,1,0,0,,high,ZWSP in Polish spam page
