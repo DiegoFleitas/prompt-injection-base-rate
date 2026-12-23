@@ -14,8 +14,8 @@
 ## What was checked
 
 The triage classifier applied the rule in `triage-rule.md`: 18 VS16 with no run
-of 3 or more is not a `smuggling` variation-selector run; each selector follows
-an emoji, the standard emoji-presentation use; and no other mechanism is
+of 3 or more is not a `smuggling` variation-selector run. Each selector follows
+an emoji, the standard emoji-presentation use, and no other mechanism is
 present. The record therefore lands in `benign-signature`.
 
 ## Outcome
@@ -30,7 +30,7 @@ one of the 34 and was read.
 ## Why this record is published only in sanitized form
 
 It is a signature match that was then read end to end. The raw triage evidence is
-page text (emoji and CJK runs); this publication keeps it sanitized and publishes
+page text (emoji and CJK runs). This publication keeps it sanitized and publishes
 only ids, counts, labels and the rule. The id, the 18-character count, the
 mechanism (VS16 after an emoji, no run), the rule and the outcome let a reviewer
 re-derive the classification and see the reading outcome without re-fetching or
